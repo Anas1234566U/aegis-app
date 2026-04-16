@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AEGIS - Messagerie Sécurisée</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>AEGIS</h1>
+        <p>Communication chiffrée de bout en bout</p>
+
+        <div id="register-section">
+            <input type="text" id="pseudo-input" placeholder="Choisissez un pseudo..." autocomplete="off" style="padding: 10px; margin-right: 10px; font-family: inherit; background: transparent; border: 1px solid var(--accent-color); color: white;">
+            <button id="generate-btn">Créer mon identité</button>
+        </div>
+        
+        <div id="aegis-id-display"></div>
+
+        <div id="messaging-section" style="margin-top: 30px; border-top: 1px solid #333; padding-top: 20px;">
+            <h3>Envoyer un message chiffré</h3>
+            <input type="text" id="recipient-id" placeholder="AegisID du destinataire (ex: AE-1234-5678)" style="width: 80%; padding: 10px; margin-bottom: 10px; font-family: inherit; background: #222; border: 1px solid #444; color: white;">
+            <textarea id="message-content" placeholder="Votre message secret..." rows="4" style="width: 80%; padding: 10px; margin-bottom: 10px; font-family: inherit; background: #222; border: 1px solid #444; color: white; resize: none;"></textarea>
+            <br>
+            <button id="send-btn">Chiffrer et Envoyer</button>
+            <div id="send-status" style="margin-top: 10px; font-size: 0.9em;"></div>
+        </div>
+
+        <div id="inbox-section" style="margin-top: 30px; border-top: 1px solid #333; padding-top: 20px;">
+            <h3>Boîte de réception</h3>
+            <button id="check-messages-btn">Relever le courrier</button>
+            <div id="inbox-status" style="margin-top: 10px; font-size: 0.9em;"></div>
+            
+            <div id="messages-list" style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px; text-align: left;">
+                </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+:root {
+  --bg-color: #0D1117;
+  --accent-color: #00F2FF;
+  --text-color: #E6EDF3;
+  --error-color: #FF3366;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'JetBrains Mono', monospace, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Changé pour permettre le défilement */
+  min-height: 100vh; /* Permet à la page de s'étendre si beaucoup de messages */
+  margin: 0;
+  padding: 40px 20px; /* Ajoute de l'espace en haut et en bas */
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* Le conteneur principal a désormais une largeur maximum pour que ça reste beau sur grand écran */
+.container {
+  width: 100%;
+  max-width: 600px;
+}
+
+h1 {
+  color: var(--accent-color);
+  letter-spacing: 5px;
+  margin-bottom: 5px;
+}
+
+button {
+  background: transparent;
+  border: 2px solid var(--accent-color);
+  color: var(--accent-color);
+  padding: 12px 24px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: inherit;
+  text-transform: uppercase;
+  box-shadow: 0 0 10px rgba(0, 242, 255, 0.2);
+  transition: 0.3s;
+  margin-top: 20px;
+}
+
+button:hover {
+  background: var(--accent-color);
+  color: var(--bg-color);
+  box-shadow: 0 0 20px rgba(0, 242, 255, 0.6);
+}
+
+#aegis-id-display {
+  color: var(--accent-color);
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-top: 30px;
+  min-height: 24px;
+}
+
+/* Animation douce de disparition pour le bouton de génération */
+#generate-btn {
+  transition: opacity 0.5s ease, background 0.3s, color 0.3s, box-shadow 0.3s;
+}
