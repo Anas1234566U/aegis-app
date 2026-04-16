@@ -88,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const publicKey = arrayBufferToBase64(await crypto.subtle.exportKey("spki", keyPair.publicKey));
             const signingPublicKey = arrayBufferToBase64(await crypto.subtle.exportKey("spki", signingKeyPair.publicKey));
 
-            const res = await fetch("http://localhost:3000/register", {
+            const res = await fetch("http://51.178.31.219:3000/register", {
                 method: "POST",
                 headers: {"Content-Type":"application/json"},
                 body: JSON.stringify({ publicKey, signingPublicKey, pseudo })
@@ -137,7 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
             statusEl.innerText = "Chiffrement et envoi en cours...";
             statusEl.style.color = "var(--accent-color)";
 
-            const res = await fetch(`http://localhost:3000/get-key/${recipientID}`);
+            const res = await fetch(`http://51.178.31.219:3000/get-key/${recipientID}`);
             if (!res.ok) throw new Error("Destinataire introuvable");
 
             const data = await res.json();
@@ -189,7 +189,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 encryptedMessage
             );
 
-            const sendRes = await fetch("http://localhost:3000/send-message", {
+            const sendRes = await fetch("http://51.178.31.219:3000/send-message", {
                 method:"POST",
                 headers:{"Content-Type":"application/json"},
                 body: JSON.stringify({
@@ -227,7 +227,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("check-messages-btn").addEventListener("click", async () => {
 
         try {
-            const res = await fetch(`http://localhost:3000/get-messages/${CURRENT_USER_ID}`);
+            const res = await fetch(`http://51.178.31.219:3000/get-messages/${CURRENT_USER_ID}`);
             const data = await res.json();
 
             const privateKeyBase64 = await window.__TAURI__.core.invoke('get_private_key', {id: CURRENT_USER_ID});
